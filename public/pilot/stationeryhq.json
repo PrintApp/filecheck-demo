@@ -1,0 +1,244 @@
+{
+    "slug": "stationeryhq",
+    "name": "StationeryHQ",
+    "platform": "shopify",
+    "guidelinesUrl": "https://www.stationeryhq.com/pages/file-setup-guidelines",
+    "product": {
+        "name": "8.5 x 11 Portrait Wall Calendar",
+        "meta": "279.4 × 215.9 mm finished size"
+    },
+    "rules": [
+        {
+            "label": "Finished size 11 × 8.5 in",
+            "action": "reject"
+        },
+        {
+            "label": "0.125 in (3.2 mm) bleed on every edge",
+            "action": "autofix"
+        },
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "CMYK color (RGB converted automatically)",
+            "action": "autofix"
+        },
+        {
+            "label": "Fonts converted to outlines",
+            "action": "autofix"
+        },
+        {
+            "label": "Exactly 26 pages",
+            "action": "reject"
+        },
+        {
+            "label": "Total ink under 240%",
+            "action": "warn"
+        },
+        {
+            "label": "PDF/X-1a, ICC profiles removed",
+            "action": "manual"
+        },
+        {
+            "label": "Pages in the set calendar order",
+            "action": "manual"
+        }
+    ],
+    "samples": [
+        {
+            "label": "No bleed, RGB color, 26 pages (PDF)",
+            "href": "pilot/samples/stationeryhq-no-bleed.pdf"
+        },
+        {
+            "label": "Wrong size: an A4 page (PDF)",
+            "href": "pilot/samples/stationeryhq-wrong-size.pdf"
+        },
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/stationeryhq-low-res.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: StationeryHQ",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "StationeryHQ artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "pdf",
+                    "mimeTypes": [
+                        "application/pdf"
+                    ],
+                    "extensions": [
+                        "pdf"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_stationeryhq",
+                            "schemaVersion": 1,
+                            "description": "StationeryHQ published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 279.4,
+                                                        "height_mm": 215.9
+                                                    },
+                                                    {
+                                                        "width_mm": 215.9,
+                                                        "height_mm": 279.4
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3.175,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.page_count": {
+                                            "id": "geom.page_count",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "min": 26,
+                                                "max": 26,
+                                                "allowed": []
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 279.4,
+                                                "target_height_mm": 215.9
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        },
+                                        "color.max_ink_coverage": {
+                                            "id": "color.max_ink_coverage",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "percent": 240
+                                            }
+                                        }
+                                    }
+                                },
+                                "text": {
+                                    "id": "text",
+                                    "enabled": true,
+                                    "rules": {
+                                        "text.text_outlined_required": {
+                                            "id": "text.text_outlined_required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "outline-text"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}

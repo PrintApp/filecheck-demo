@@ -1,0 +1,158 @@
+{
+    "slug": "axo-transfers",
+    "name": "Axo Transfers",
+    "platform": "shopify",
+    "guidelinesUrl": "https://axotransfers.com/pages/the-ultimate-dtf-artwork-preparation-checklist",
+    "product": {
+        "name": "QUICKFILM DTF Gang Sheet (22.5 x 24 in)",
+        "meta": "Print area up to 571.5 × 609.6 mm"
+    },
+    "rules": [
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "Images as PNG only",
+            "action": "reject"
+        },
+        {
+            "label": "Transparent background (white backgrounds removed)",
+            "action": "autofix"
+        },
+        {
+            "label": "Lines at least 2 px wide",
+            "action": "manual"
+        }
+    ],
+    "samples": [
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/axo-transfers-low-res.png"
+        },
+        {
+            "label": "Logo on a white background (PNG)",
+            "href": "pilot/samples/axo-transfers-white-background.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Axo Transfers",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Axo Transfers artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "raster",
+                    "mimeTypes": [
+                        "image/jpeg",
+                        "image/png",
+                        "image/tiff"
+                    ],
+                    "extensions": [
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "tif",
+                        "tiff"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_axo-transfers",
+                            "schemaVersion": 1,
+                            "description": "Axo Transfers published file rules",
+                            "sections": {
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 571.5,
+                                                "target_height_mm": 609.6
+                                            }
+                                        },
+                                        "raster.format": {
+                                            "id": "raster.format",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    "png"
+                                                ]
+                                            }
+                                        },
+                                        "raster.background_removal": {
+                                            "id": "raster.background_removal",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "remove-bg",
+                                            "target": {
+                                                "remove": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}

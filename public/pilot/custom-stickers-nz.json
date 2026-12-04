@@ -1,0 +1,257 @@
+{
+    "slug": "custom-stickers-nz",
+    "name": "Custom Stickers NZ",
+    "platform": "woocommerce",
+    "guidelinesUrl": "https://customstickers.co.nz/artwork-guidelines/",
+    "product": {
+        "name": "Square Stickers 90mm",
+        "meta": "90 × 90 mm finished size"
+    },
+    "rules": [
+        {
+            "label": "Finished size 90 × 90 mm",
+            "action": "reject"
+        },
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "Fonts converted to outlines",
+            "action": "autofix"
+        }
+    ],
+    "samples": [
+        {
+            "label": "No bleed, RGB colour (PDF)",
+            "href": "pilot/samples/custom-stickers-nz-no-bleed.pdf"
+        },
+        {
+            "label": "Wrong size: an A4 page (PDF)",
+            "href": "pilot/samples/custom-stickers-nz-wrong-size.pdf"
+        },
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/custom-stickers-nz-low-res.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Custom Stickers NZ",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Custom Stickers NZ artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "pdf",
+                    "mimeTypes": [
+                        "application/pdf"
+                    ],
+                    "extensions": [
+                        "pdf"
+                    ],
+                    "maxSize": 8000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_custom-stickers-nz",
+                            "schemaVersion": 1,
+                            "description": "Custom Stickers NZ published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 90,
+                                                        "height_mm": 90
+                                                    },
+                                                    {
+                                                        "width_mm": 90,
+                                                        "height_mm": 90
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 90,
+                                                "target_height_mm": 90
+                                            }
+                                        }
+                                    }
+                                },
+                                "text": {
+                                    "id": "text",
+                                    "enabled": true,
+                                    "rules": {
+                                        "text.text_outlined_required": {
+                                            "id": "text.text_outlined_required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "outline-text"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                },
+                {
+                    "kind": "raster",
+                    "mimeTypes": [
+                        "image/jpeg",
+                        "image/png",
+                        "image/tiff"
+                    ],
+                    "extensions": [
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "tif",
+                        "tiff"
+                    ],
+                    "maxSize": 8000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_custom-stickers-nz",
+                            "schemaVersion": 1,
+                            "description": "Custom Stickers NZ published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 90,
+                                                        "height_mm": 90
+                                                    },
+                                                    {
+                                                        "width_mm": 90,
+                                                        "height_mm": 90
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 90,
+                                                "target_height_mm": 90
+                                            }
+                                        }
+                                    }
+                                },
+                                "text": {
+                                    "id": "text",
+                                    "enabled": true,
+                                    "rules": {
+                                        "text.text_outlined_required": {
+                                            "id": "text.text_outlined_required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "outline-text"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}

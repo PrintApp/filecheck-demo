@@ -163,6 +163,7 @@ export default defineConfig(({ command }) => {
                     // Prospect samples. One page, many configs — deliberately
                     // NOT linked from the landing page; the link is emailed.
                     clientSample:  resolve(__dirname, 'client-sample.html'),
+                    pilot:         resolve(__dirname, 'pilot.html'),
                 },
             },
         },

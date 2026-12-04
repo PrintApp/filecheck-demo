@@ -1,0 +1,321 @@
+{
+    "slug": "nottingham-printing",
+    "name": "Nottingham Printing",
+    "platform": "woocommerce",
+    "guidelinesUrl": "https://www.nottinghamprinting.com/document-preparation-guide/",
+    "product": {
+        "name": "Business Cards 85 x 55 mm",
+        "meta": "85 × 55 mm finished size"
+    },
+    "rules": [
+        {
+            "label": "Finished size 85 × 55 mm",
+            "action": "reject"
+        },
+        {
+            "label": "3 mm bleed on every edge",
+            "action": "autofix"
+        },
+        {
+            "label": "Keep text 3 mm inside the trim",
+            "action": "warn"
+        },
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "CMYK colour (RGB converted automatically)",
+            "action": "autofix"
+        }
+    ],
+    "samples": [
+        {
+            "label": "No bleed, RGB colour (PDF)",
+            "href": "pilot/samples/nottingham-printing-no-bleed.pdf"
+        },
+        {
+            "label": "Wrong size: an A4 page (PDF)",
+            "href": "pilot/samples/nottingham-printing-wrong-size.pdf"
+        },
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/nottingham-printing-low-res.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Nottingham Printing",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Nottingham Printing artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "pdf",
+                    "mimeTypes": [
+                        "application/pdf"
+                    ],
+                    "extensions": [
+                        "pdf"
+                    ],
+                    "maxSize": 200000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_nottingham-printing",
+                            "schemaVersion": 1,
+                            "description": "Nottingham Printing published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 85,
+                                                        "height_mm": 55
+                                                    },
+                                                    {
+                                                        "width_mm": 55,
+                                                        "height_mm": 85
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.safety_margin": {
+                                            "id": "geom.safety_margin",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_mm": 3
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 85,
+                                                "target_height_mm": 55
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                },
+                {
+                    "kind": "raster",
+                    "mimeTypes": [
+                        "image/jpeg",
+                        "image/png",
+                        "image/tiff"
+                    ],
+                    "extensions": [
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "tif",
+                        "tiff"
+                    ],
+                    "maxSize": 200000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_nottingham-printing",
+                            "schemaVersion": 1,
+                            "description": "Nottingham Printing published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 85,
+                                                        "height_mm": 55
+                                                    },
+                                                    {
+                                                        "width_mm": 55,
+                                                        "height_mm": 85
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.safety_margin": {
+                                            "id": "geom.safety_margin",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_mm": 3
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 85,
+                                                "target_height_mm": 55
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}

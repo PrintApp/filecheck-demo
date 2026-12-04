@@ -1,0 +1,182 @@
+{
+    "slug": "handy-tags",
+    "name": "Handy Tags",
+    "platform": "shopify",
+    "guidelinesUrl": "https://www.handytags.co.uk/pages/artwork-guidelines",
+    "product": {
+        "name": "Standard Swing Tags (50 x 100 mm)",
+        "meta": "50 × 100 mm finished size"
+    },
+    "rules": [
+        {
+            "label": "Finished size 50 × 100 mm",
+            "action": "reject"
+        },
+        {
+            "label": "3 mm bleed on every edge",
+            "action": "autofix"
+        },
+        {
+            "label": "Keep text 3 mm inside the trim",
+            "action": "warn"
+        },
+        {
+            "label": "CMYK colour (RGB converted automatically)",
+            "action": "autofix"
+        }
+    ],
+    "samples": [
+        {
+            "label": "No bleed, RGB colour (PDF)",
+            "href": "pilot/samples/handy-tags-no-bleed.pdf"
+        },
+        {
+            "label": "Wrong size: an A4 page (PDF)",
+            "href": "pilot/samples/handy-tags-wrong-size.pdf"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Handy Tags",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Handy Tags artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "pdf",
+                    "mimeTypes": [
+                        "application/pdf"
+                    ],
+                    "extensions": [
+                        "pdf"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_handy-tags",
+                            "schemaVersion": 1,
+                            "description": "Handy Tags published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 50,
+                                                        "height_mm": 100
+                                                    },
+                                                    {
+                                                        "width_mm": 100,
+                                                        "height_mm": 50
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.safety_margin": {
+                                            "id": "geom.safety_margin",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_mm": 3
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}
