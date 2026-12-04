@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Filecheck · Your file rules, running live</title>
+    <link rel="stylesheet" href="src/styles.css" />
+    <link rel="icon" type="image/png" href="icon.png" />
+    <script>window.__FC_ENV__ = { base: '%VITE_BASE%', clean: '%VITE_CLEAN_URLS%' };</script>
+    <script src="demo.js"></script>
+    <style>
+        /* Outreach pilot: one page per prospect, driven by pilot/<slug>.json
+           (emitted by tools/make-pilot.mjs). The shop's own published file
+           rules become a transient inline workflow, so nothing is saved in
+           admin and any tenant key runs it. */
+        .pilot { max-width: 1200px; margin: 32px auto; padding: 0 32px; }
+        .pilot h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.01em; }
+        .pilot .lede { color: var(--muted); max-width: 760px; margin: 0 0 28px; }
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+            .pilot { padding: 0 16px; }
+        }
+        .pane {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: var(--bg);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .pane h2 {
+            font-size: 12px; font-weight: 600; letter-spacing: .1em;
+            text-transform: uppercase; color: var(--muted);
+            margin: 0; padding: 16px 20px 0;
+        }
+        .pane .pad { padding: 12px 20px 20px; }
+        .product-name { font-weight: 600; font-size: 18px; margin: 0; }
+        .product-meta { color: var(--muted); font-size: 14px; margin: 2px 0 12px; }
+        .samples { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+        .samples a {
+            display: inline-block; font-size: 13px; padding: 6px 10px;
+            border: 1px solid var(--line); border-radius: 999px;
+            color: var(--fg); text-decoration: none; background: var(--bg-soft);
+        }
+        .samples a:hover { border-color: var(--accent); }
+        .rules { list-style: none; margin: 0; padding: 0; }
+        .rules li {
+            display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+            padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+        }
+        .rules li:last-child { border-bottom: 0; }
+        .rules .quote { color: var(--muted); font-size: 13px; grid-column: 1 / -1; }
+        .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; align-self: start; }
+        .tag.autofix { background: #e6f6ed; color: var(--success); }
+        .tag.reject  { background: #fdecec; color: var(--danger); }
+        .tag.warn    { background: #fff5e0; color: #9a6400; }
+        .tag.manual  { background: var(--bg-soft); color: var(--muted); }
+        #fc-report-empty {
+            margin: 12px 20px 20px; padding: 40px 20px;
+            border: 2px dashed var(--line); border-radius: var(--radius);
+            color: var(--muted); font-size: 14px; text-align: center;
+        }
+        .install { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .install a.btn {
+            display: inline-block; padding: 10px 16px; border-radius: var(--radius);
+            background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+        }
+        .install a.btn.alt { background: var(--bg-soft); color: var(--fg); border: 1px solid var(--line); }
+        .fine { color: var(--muted); font-size: 12px; margin-top: 24px; }
+        .missing { padding: 80px 20px; text-align: center; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">Filecheck</div>
+        <nav>
+            <a class="nav-cta nav-cta-dark" target="_blank" href="https://filecheck.io">filecheck.io <span aria-hidden="true">→</span></a>
+        </nav>
+    </header>
+
+    <main class="pilot" id="pilot" hidden>
+        <h1 id="headline"></h1>
+        <p class="lede" id="lede"></p>
+
+        <div class="grid">
+            <div>
+                <section class="pane">
+                    <h2>Upload like your customer would</h2>
+                    <div class="pad">
+                        <p class="product-name" id="product-name"></p>
+                        <p class="product-meta" id="product-meta"></p>
+                        <div id="fc-intake"></div>
+                        <p class="product-meta" style="margin-top:16px">No bad file to hand? Try one of these:</p>
+                        <ul class="samples" id="samples"></ul>
+                    </div>
+                </section>
+
+                <section class="pane">
+                    <h2>Your rules, from your own guidelines</h2>
+                    <div class="pad">
+                        <ul class="rules" id="rules"></ul>
+                        <p class="product-meta" style="margin:12px 0 0">Source: <a id="source" target="_blank" rel="noopener"></a></p>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <section class="pane">
+                    <h2>What Filecheck found and fixed</h2>
+                    <div id="fc-report-empty">Upload a file on the left. The report and the fixed file appear here.</div>
+                    <div id="fc-report"></div>
+                </section>
+
+                <section class="pane">
+                    <h2>On your store</h2>
+                    <div class="pad">
+                        <p id="install-copy" style="margin-top:0"></p>
+                        <div class="install" id="install"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <p class="fine" id="fine"></p>
+    </main>
+
+    <main class="missing" id="missing" hidden>
+        This demo link has expired or is incomplete. Visit <a href="https://filecheck.io">filecheck.io</a>.
+    </main>
+
+    <script src="%VITE_ELEMENT_SRC%"></script>
+    <script>
+        (function () {
+            var params = new URLSearchParams(location.search);
+            var slug = (params.get('shop') || '').replace(/[^a-z0-9-]/g, '');
+            var show = function (id) { document.getElementById(id).hidden = false; };
+            var text = function (id, value) { document.getElementById(id).textContent = value; };
+            if (!slug) { show('missing'); return; }
+
+            var LABELS = { autofix: 'Auto-fixed', reject: 'Blocked', warn: 'Warns customer', manual: 'Your team checks' };
+            var STORES = {
+                woocommerce: { label: 'Get the WooCommerce plugin', href: 'https://wordpress.org/plugins/filecheck/' },
+                shopify:     { label: 'Get the Shopify app',        href: 'https://apps.shopify.com/filecheck' },
+            };
+
+            fetch('pilot/' + slug + '.json', { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(render)
+                .catch(function () { show('missing'); });
+
+            function render(shop) {
+                document.title = 'Filecheck · ' + shop.name + ' file rules, running live';
+                text('headline', shop.name + ': your file rules, checking every upload');
+                text('lede', 'We took the artwork guidelines ' + shop.name + ' already publishes and turned them into an automatic check. '
+                    + 'Upload a file the way your customers do: anything that breaks your rules is fixed or stopped before it becomes an order.');
+                text('product-name', shop.product.name);
+                text('product-meta', shop.product.meta);
+
+                var samples = document.getElementById('samples');
+                shop.samples.forEach(function (s) {
+                    var li = document.createElement('li');
+                    var a = document.createElement('a');
+                    a.href = s.href; a.download = ''; a.textContent = s.label;
+                    li.appendChild(a); samples.appendChild(li);
+                });
+
+                var rules = document.getElementById('rules');
+                shop.rules.forEach(function (r) {
+                    var li = document.createElement('li');
+                    var label = document.createElement('span'); label.textContent = r.label;
+                    var tag = document.createElement('span'); tag.className = 'tag ' + r.action; tag.textContent = LABELS[r.action];
+                    li.appendChild(label); li.appendChild(tag);
+                    if (r.quote) {
+                        var q = document.createElement('span'); q.className = 'quote'; q.textContent = '"' + r.quote + '"';
+                        li.appendChild(q);
+                    }
+                    rules.appendChild(li);
+                });
+                var src = document.getElementById('source');
+                src.href = shop.guidelinesUrl; src.textContent = shop.guidelinesUrl.replace(/^https?:\/\//, '');
+
+                var store = STORES[shop.platform];
+                text('install-copy', 'On ' + (shop.platform === 'shopify' ? 'Shopify' : 'WooCommerce')
+                    + ' it installs in a few minutes and sits on your product pages exactly like the box on the left, with these rules already set up for you.');
+                var install = document.getElementById('install');
+                if (store) {
+                    var a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
+                    a.href = store.href; a.textContent = store.label; install.appendChild(a);
+                }
+                var reply = document.createElement('a'); reply.className = 'btn alt';
+                reply.href = 'mailto:support@filecheck.io?subject=' + encodeURIComponent('Filecheck for ' + shop.name);
+                reply.textContent = 'Set it up for me'; install.appendChild(reply);
+
+                text('fine', 'Demo prepared by Filecheck from the public guidelines page linked above. Filecheck is not affiliated with '
+                    + shop.name + '. Files uploaded here are deleted automatically.');
+
+                show('pilot');
+                mount(shop);
+            }
+
+            function mount(shop) {
+                var fc = Filecheck(FCDemo.key(), FCDemo.options());
+                var intake = fc.elements.create('intake', {
+                    presentation: 'inline',
+                    workflow: shop.workflow,   // validated server-side as previewWorkflow
+                    preview: true,             // transient job, short retention
+                    ui: { showHeader: false, resultsDisplay: 'list' },
+                });
+                intake.on('error', function (e) { console.warn('[pilot] intake error', e); });
+                intake.mount('#fc-intake');
+
+                var report = null;
+                intake.on('fileSelect', function (e) {
+                    if (!e.report) return;
+                    if (report) { report.update({ data: [e.report] }); return; }
+                    document.getElementById('fc-report-empty').style.display = 'none';
+                    report = fc.elements.create('report', { data: [e.report], canDownload: true, presentation: 'inline' });
+                    report.mount('#fc-report');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

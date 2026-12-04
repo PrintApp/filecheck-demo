@@ -1,0 +1,144 @@
+{
+    "slug": "custom-print-az",
+    "name": "Custom Print AZ",
+    "platform": "shopify",
+    "guidelinesUrl": "https://www.customprintaz.com/blogs/news/dtf-gang-sheet-printing",
+    "product": {
+        "name": "DTF Gang Sheet (22 x 24 in)",
+        "meta": "Print area up to 558.8 × 609.6 mm"
+    },
+    "rules": [
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "Transparent background (white backgrounds removed)",
+            "action": "autofix"
+        },
+        {
+            "label": "No semi-transparent pixels or soft gradients",
+            "action": "manual"
+        }
+    ],
+    "samples": [
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/custom-print-az-low-res.png"
+        },
+        {
+            "label": "Logo on a white background (PNG)",
+            "href": "pilot/samples/custom-print-az-white-background.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Custom Print AZ",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Custom Print AZ artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "raster",
+                    "mimeTypes": [
+                        "image/jpeg",
+                        "image/png",
+                        "image/tiff"
+                    ],
+                    "extensions": [
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "tif",
+                        "tiff"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_custom-print-az",
+                            "schemaVersion": 1,
+                            "description": "Custom Print AZ published file rules",
+                            "sections": {
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 558.8,
+                                                "target_height_mm": 609.6
+                                            }
+                                        },
+                                        "raster.background_removal": {
+                                            "id": "raster.background_removal",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "remove-bg",
+                                            "target": {
+                                                "remove": true
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}

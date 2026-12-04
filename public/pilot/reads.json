@@ -1,0 +1,349 @@
+{
+    "slug": "reads",
+    "name": "Reads",
+    "platform": "shopify",
+    "guidelinesUrl": "https://reads.ie/pages/print-file-guidelines",
+    "product": {
+        "name": "PVC Banners (1.52 x 1 m)",
+        "meta": "1520 × 1000 mm finished size"
+    },
+    "rules": [
+        {
+            "label": "Finished size 1520 × 1000 mm",
+            "action": "reject"
+        },
+        {
+            "label": "3 mm bleed on every edge",
+            "action": "autofix"
+        },
+        {
+            "label": "Keep text 5 mm inside the trim",
+            "action": "warn"
+        },
+        {
+            "label": "Images at least 300 dpi at print size",
+            "action": "warn"
+        },
+        {
+            "label": "CMYK colour (RGB converted automatically)",
+            "action": "autofix"
+        },
+        {
+            "label": "Fonts converted to outlines",
+            "action": "autofix"
+        }
+    ],
+    "samples": [
+        {
+            "label": "No bleed, RGB colour (PDF)",
+            "href": "pilot/samples/reads-no-bleed.pdf"
+        },
+        {
+            "label": "Wrong size: an A4 page (PDF)",
+            "href": "pilot/samples/reads-wrong-size.pdf"
+        },
+        {
+            "label": "Low-resolution photo (PNG)",
+            "href": "pilot/samples/reads-low-res.png"
+        }
+    ],
+    "workflow": {
+        "schemaVersion": 1,
+        "title": "Pilot demo: Reads",
+        "trigger": "manual",
+        "intake": {
+            "ruleId": null,
+            "onError": "halt",
+            "enabled": true
+        },
+        "streams": [],
+        "merge": {
+            "mode": "none",
+            "config": {},
+            "onError": "halt",
+            "enabled": true
+        },
+        "finalize": [],
+        "proofing": {
+            "enabled": false,
+            "type": "basic",
+            "timing": "after_intake",
+            "requireApproval": false,
+            "config": {}
+        },
+        "optionSet": {
+            "enabled": false,
+            "title": "",
+            "description": "",
+            "fields": [],
+            "config": {}
+        },
+        "delivery": {
+            "enabled": false,
+            "destinationIds": []
+        },
+        "enabled": true,
+        "ui": {},
+        "rule": {
+            "description": "Reads artwork rules",
+            "cardinality": {
+                "min": 1,
+                "max": 4,
+                "slots": []
+            },
+            "accepts": [
+                {
+                    "kind": "pdf",
+                    "mimeTypes": [
+                        "application/pdf"
+                    ],
+                    "extensions": [
+                        "pdf"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_reads",
+                            "schemaVersion": 1,
+                            "description": "Reads published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 1520,
+                                                        "height_mm": 1000
+                                                    },
+                                                    {
+                                                        "width_mm": 1000,
+                                                        "height_mm": 1520
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.safety_margin": {
+                                            "id": "geom.safety_margin",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_mm": 5
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 1520,
+                                                "target_height_mm": 1000
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        }
+                                    }
+                                },
+                                "text": {
+                                    "id": "text",
+                                    "enabled": true,
+                                    "rules": {
+                                        "text.text_outlined_required": {
+                                            "id": "text.text_outlined_required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "outline-text"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                },
+                {
+                    "kind": "raster",
+                    "mimeTypes": [
+                        "image/jpeg",
+                        "image/png",
+                        "image/tiff"
+                    ],
+                    "extensions": [
+                        "jpg",
+                        "jpeg",
+                        "png",
+                        "tif",
+                        "tiff"
+                    ],
+                    "maxSize": 100000000,
+                    "convertToPdf": false,
+                    "preflight": {
+                        "enabled": true,
+                        "profile": {
+                            "id": "prof_pilot_reads",
+                            "schemaVersion": 1,
+                            "description": "Reads published file rules",
+                            "sections": {
+                                "geometry": {
+                                    "id": "geometry",
+                                    "enabled": true,
+                                    "rules": {
+                                        "geom.page_size": {
+                                            "id": "geom.page_size",
+                                            "enabled": true,
+                                            "severity": "reject",
+                                            "target": {
+                                                "allowed": [
+                                                    {
+                                                        "width_mm": 1520,
+                                                        "height_mm": 1000
+                                                    },
+                                                    {
+                                                        "width_mm": 1000,
+                                                        "height_mm": 1520
+                                                    }
+                                                ],
+                                                "tolerance_mm": 1,
+                                                "autofix_within_percent": 0
+                                            }
+                                        },
+                                        "geom.bleed.required": {
+                                            "id": "geom.bleed.required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "add-bleed",
+                                            "target": {
+                                                "required_mm": 3,
+                                                "tolerance_mm": 0.2,
+                                                "sides": [
+                                                    "all"
+                                                ],
+                                                "fill": "mirror"
+                                            }
+                                        },
+                                        "geom.safety_margin": {
+                                            "id": "geom.safety_margin",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_mm": 5
+                                            }
+                                        }
+                                    }
+                                },
+                                "raster": {
+                                    "id": "raster",
+                                    "enabled": true,
+                                    "rules": {
+                                        "raster.effective_dpi": {
+                                            "id": "raster.effective_dpi",
+                                            "enabled": true,
+                                            "severity": "warn",
+                                            "target": {
+                                                "min_dpi": 300,
+                                                "target_width_mm": 1520,
+                                                "target_height_mm": 1000
+                                            }
+                                        }
+                                    }
+                                },
+                                "color": {
+                                    "id": "color",
+                                    "enabled": true,
+                                    "rules": {
+                                        "color.mode": {
+                                            "id": "color.mode",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "target": {
+                                                "allowed": [
+                                                    "cmyk"
+                                                ],
+                                                "convertSpecialSpaces": true,
+                                                "preserve": []
+                                            }
+                                        }
+                                    }
+                                },
+                                "text": {
+                                    "id": "text",
+                                    "enabled": true,
+                                    "rules": {
+                                        "text.text_outlined_required": {
+                                            "id": "text.text_outlined_required",
+                                            "enabled": true,
+                                            "severity": "autofix",
+                                            "autofixStrategy": "outline-text"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "autofix": {
+                        "enabled": true
+                    },
+                    "repreflight": {
+                        "enabled": true
+                    },
+                    "onFail": "reject"
+                }
+            ],
+            "rejectUnknownTypes": true,
+            "enabled": true,
+            "ui": {}
+        }
+    }
+}
