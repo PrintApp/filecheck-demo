@@ -270,7 +270,7 @@ scripted "Try it" moment.
   `raster.min_dimensions_px` floor; `raster.max_file_size`.
 - **Context bridge:** print size → `artworkSize` (A4/A3) so the DPI target
   tracks the chest vs full-front choice.
-- **Samples:** `logo-transparent.png` (pass) · `logo-whitebg.png` (warn) ·
+- **Samples:** `tshirt-transparent.png` (pass) · `tshirt-whitebg.png` (warn) ·
   shared `lowres.png`.
 - **Try it:** upload the white-background logo, the warning explains what
   will actually print; swap for the transparent version, cart unlocks.
@@ -366,7 +366,8 @@ possible. New files needed (existing: `lowres.png`, `nobleed.pdf`,
 | `banner-3x1m.pdf`, `banner-8x3m.pdf` | area tiers, DPI-at-size | both banners |
 | `poster-a1.pdf` | DPI-at-size | poster |
 | `rollup-correct.pdf`, `rollup-2000.pdf` | fixed size + tail | rollup |
-| `logo-transparent.png`, `logo-whitebg.png` | background/underbase | tshirt |
+| `logo-transparent.png`, `logo-whitebg.png` | transparency, canvas pricing | stickers |
+| `tshirt-transparent.png`, `tshirt-whitebg.png` | background/underbase | tshirt |
 | `mug-wrap-11oz.pdf`, `mug-square.png` | template, aspect | mug |
 | `photo-3x4.jpg`, `photo-pano.jpg` | aspect, resolution | canvas-print |
 

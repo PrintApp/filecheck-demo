@@ -321,6 +321,18 @@ writeFileSync(join(out, 'logo-whitebg.png'), makePng(1200, 1200, (x, y) => {
     return p ? p : [255, 255, 255];
 }));
 
+// T-shirt: the same logo with enough pixels to be sharp at the A4 chest print
+// (171 dpi) and not at A3 (121), so only the background separates the pair.
+// The sticker demo keeps the 1200 px files: it prices from the artwork's size.
+writeFileSync(join(out, 'tshirt-transparent.png'), makePng(2000, 2000, (x, y) => {
+    const p = logoPixel(x, y, 2000);
+    return p ? [...p, 255] : [0, 0, 0, 0];
+}, true));
+writeFileSync(join(out, 'tshirt-whitebg.png'), makePng(2000, 2000, (x, y) => {
+    const p = logoPixel(x, y, 2000);
+    return p ? p : [255, 255, 255];
+}));
+
 // Mug: a square image for a 40:17 wrap, the aspect warning.
 writeFileSync(join(out, 'mug-square.png'), makePng(900, 900, (x, y) => [
     Math.round(40 + (x / 900) * 180), Math.round(90 + (y / 900) * 120), 210,
@@ -425,4 +437,5 @@ console.log('wrote public/samples/: nobleed.pdf, wrongsize.pdf, lowres.png, ' +
     'card-nobleed.pdf, leaflet-trifold.pdf, leaflet-onepage.pdf, booklet-16p.pdf, ' +
     'booklet-13p.pdf, banner-3x1m.pdf, banner-large.pdf, poster-a1.pdf, ' +
     'rollup-correct.pdf, rollup-2000.pdf, mug-wrap-11oz.pdf, mug-square.png, ' +
-    'logo-transparent.png, logo-whitebg.png, photo-3x4.png, photo-pano.png');
+    'logo-transparent.png, logo-whitebg.png, tshirt-transparent.png, ' +
+    'tshirt-whitebg.png, photo-3x4.png, photo-pano.png');

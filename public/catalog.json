@@ -417,11 +417,11 @@
       "samples": [
         {
           "label": "Transparent logo, prints clean",
-          "href": "/samples/logo-transparent.png"
+          "href": "/samples/tshirt-transparent.png"
         },
         {
           "label": "White background, warns",
-          "href": "/samples/logo-whitebg.png"
+          "href": "/samples/tshirt-whitebg.png"
         }
       ],
       "blurb": "A flat white background prints as a white box; we warn before it does.",

@@ -186,7 +186,10 @@
                               "raster.background_removal": {
                                 "id": "raster.background_removal",
                                 "enabled": true,
-                                "severity": "warn"
+                                "severity": "warn",
+                                "target": {
+                                  "remove": true
+                                }
                               }
                             }
                           }
